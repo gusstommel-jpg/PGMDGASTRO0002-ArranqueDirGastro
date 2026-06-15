@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PGMDGASTRO0002 · Arranque de la Dirección Gastronómica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#26283F;--navy-deep:#1E2034;--coral:#EB4751;--orange:#F98C53;--lavender:#A3A7C6;
+    --paper:#FFFFFF;--paper-soft:#F5F5F9;--ink:#26283F;--body:#4C4F66;--muted:#8A8DA6;--line:#E6E6EE;
+    --display:'Poppins',system-ui,sans-serif;--text:'Raleway',system-ui,sans-serif;--maxw:980px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:var(--text);color:var(--body);background:var(--paper);line-height:1.62;-webkit-font-smoothing:antialiased;}
+  .gradient-bar{height:6px;background:linear-gradient(90deg,var(--coral) 0%,var(--coral) 33%,var(--orange) 33%,var(--orange) 55%,var(--navy) 55%);}
+  .topnav{position:sticky;top:0;z-index:50;background:rgba(38,40,63,.97);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;padding:.7rem clamp(1rem,4vw,2.4rem);}
+  .topnav .code{font-family:var(--display);font-weight:700;font-size:.72rem;letter-spacing:.16em;color:#fff;text-transform:uppercase;}
+  .topnav .code span{color:var(--coral);}
+  .topnav nav{display:flex;gap:1.4rem;flex-wrap:wrap;}
+  .topnav a{font-family:var(--display);font-weight:500;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--lavender);text-decoration:none;transition:color .2s;}
+  .topnav a:hover{color:#fff;}
+  @media(max-width:680px){.topnav nav{display:none;}}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.1rem,5vw,2.4rem);}
+  .eyebrow{font-family:var(--display);font-weight:600;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--coral);margin:0 0 .9rem;}
+  h1,h2,h3,h4{font-family:var(--display);color:var(--ink);line-height:1.08;margin:0;}
+  .rule{width:54px;height:4px;background:var(--coral);border-radius:2px;margin:1.1rem 0 1.8rem;}
+  .portada{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:clamp(3.2rem,9vw,6rem) 0 clamp(3rem,8vw,5.2rem);}
+  .portada::after{content:"";position:absolute;top:0;right:0;height:100%;width:clamp(70px,16vw,200px);background:var(--coral);}
+  .portada::before{content:"";position:absolute;top:0;right:clamp(70px,16vw,200px);height:6px;width:60px;background:var(--orange);}
+  .portada .wrap{position:relative;z-index:2;}
+  .brandmark{position:absolute;top:clamp(1.4rem,4vw,2.4rem);right:clamp(1.4rem,18vw,3.2rem);z-index:3;}
+  .brandmark img{width:clamp(96px,13vw,140px);height:auto;display:block;}
+  .portada .eyebrow{color:#fff;opacity:.75;}
+  .portada h1{font-size:clamp(2.3rem,6.6vw,4rem);font-weight:800;letter-spacing:-.015em;color:#fff;margin-bottom:1.1rem;max-width:16ch;}
+  .portada h1 em{color:var(--coral);font-style:normal;}
+  .portada .sub{font-size:clamp(1rem,2.2vw,1.18rem);color:#D5D7E4;max-width:50ch;margin:0 0 2.4rem;font-weight:400;}
+  .principio{border-left:4px solid var(--orange);padding:.2rem 0 .2rem 1.2rem;margin:0 0 2.8rem;max-width:40ch;}
+  .principio .lbl{font-family:var(--display);font-weight:600;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:.5rem;}
+  .principio p{margin:0;font-style:italic;font-size:1.18rem;color:#fff;font-weight:500;line-height:1.4;}
+  .datos{display:flex;flex-wrap:wrap;gap:clamp(1.3rem,4.5vw,2.6rem);border-top:1px solid rgba(255,255,255,.16);padding-top:1.7rem;}
+  .datos .item .k{font-family:var(--display);font-weight:600;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lavender);margin-bottom:.35rem;}
+  .datos .item .v{font-family:var(--display);font-weight:600;font-size:.98rem;color:#fff;}
+  section.block{padding:clamp(2.8rem,7vw,4.6rem) 0;border-bottom:1px solid var(--line);}
+  .kicker{font-family:var(--display);font-weight:600;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem;}
+  h2.sec{font-size:clamp(1.7rem,4.4vw,2.5rem);font-weight:700;letter-spacing:-.01em;}
+  .lead{font-size:1.05rem;color:var(--body);max-width:62ch;margin:0 0 .4rem;}
+  .ficha{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:.6rem;}
+  .ficha .row{display:grid;grid-template-columns:minmax(150px,210px) 1fr;border-bottom:1px solid var(--line);}
+  .ficha .row:last-child{border-bottom:none;}
+  .ficha .row:nth-child(odd){background:var(--paper-soft);}
+  .ficha .k{font-family:var(--display);font-weight:600;font-size:.82rem;color:var(--ink);padding:.95rem 1.2rem;border-right:1px solid var(--line);}
+  .ficha .v{padding:.95rem 1.2rem;font-size:.96rem;}
+  .ficha .v b{color:var(--ink);font-weight:600;}
+  .tag-replace{display:inline-block;font-family:var(--display);font-weight:600;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(235,71,81,.1);color:var(--coral);padding:.18rem .55rem;border-radius:4px;margin-left:.1rem;}
+  @media(max-width:560px){.ficha .row{grid-template-columns:1fr;}.ficha .k{border-right:none;border-bottom:1px dashed var(--line);}}
+  .prosa p{font-size:1.05rem;max-width:64ch;margin:0 0 1.15rem;}
+  .prosa .anchor{font-family:var(--display);font-weight:700;color:var(--ink);}
+  .callout{margin-top:1.6rem;background:var(--paper-soft);border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:1.2rem 1.4rem;max-width:64ch;}
+  .callout .ic{font-family:var(--display);font-weight:700;color:#fff;background:var(--orange);width:26px;height:26px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:.95rem;margin-bottom:.6rem;}
+  .callout p{margin:0;font-size:.98rem;}
+  .callout b{color:var(--ink);}
+  .proposito{background:var(--navy);color:#fff;border-bottom:none;}
+  .proposito .kicker{color:var(--orange);}
+  .proposito h2.sec{color:#fff;}
+  .proposito .rule{background:var(--coral);}
+  .meta-general{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:500;color:#fff;line-height:1.5;max-width:62ch;margin:.4rem 0 2rem;}
+  .meta-general b{color:var(--orange);font-weight:600;}
+  .prueba{background:var(--coral);border-radius:14px;padding:1.5rem 1.6rem;max-width:62ch;display:flex;gap:1.1rem;align-items:flex-start;}
+  .prueba .si{font-family:var(--display);font-weight:800;font-size:1.5rem;color:#fff;flex-shrink:0;line-height:1.1;border-right:2px solid rgba(255,255,255,.35);padding-right:1.1rem;}
+  .prueba .txt .l{font-family:var(--display);font-weight:600;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:.4rem;}
+  .prueba .txt p{margin:0;color:#fff;font-size:1.02rem;font-weight:500;}
+  .prio{margin-top:1.8rem;border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;background:var(--paper-soft);}
+  .prio-h{font-family:var(--display);font-weight:600;font-size:.82rem;color:var(--ink);margin-bottom:.9rem;}
+  .prio-h span{font-family:var(--text);font-weight:500;color:var(--muted);font-size:.82rem;}
+  .prio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;}
+  .prio .p{border-radius:9px;padding:.7rem .8rem;font-size:.84rem;color:var(--body);background:#fff;border:1px solid var(--line);border-top:3px solid var(--lavender);}
+  .prio .p b{display:block;font-family:var(--display);font-weight:700;color:var(--ink);font-size:.92rem;margin-bottom:.15rem;}
+  .prio .c1{border-top-color:var(--coral);}
+  .prio .c2{border-top-color:var(--orange);}
+  .prio .c3{border-top-color:var(--lavender);}
+  .prio .c4{border-top-color:#CBCEDD;}
+  @media(max-width:680px){.prio-grid{grid-template-columns:1fr 1fr;}}
+  .progress{margin-top:1.8rem;border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.3rem;}
+  .progress-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem;}
+  .ptitle{font-family:var(--display);font-weight:600;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+  .pcount{font-family:var(--display);font-weight:500;font-size:.9rem;color:var(--body);}
+  .pcount b{color:var(--coral);font-weight:700;}
+  .ptrack{height:9px;border-radius:6px;background:var(--paper-soft);overflow:hidden;border:1px solid var(--line);}
+  .pfill{height:100%;width:0;background:linear-gradient(90deg,var(--coral),var(--orange));border-radius:6px;transition:width .35s ease;}
+  .objgrid{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.8rem;}
+  .obj{border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.6rem;border-left:5px solid var(--navy);background:var(--paper);transition:box-shadow .2s,transform .2s,opacity .2s;}
+  .obj:hover{box-shadow:0 10px 30px -18px rgba(38,40,63,.35);transform:translateY(-2px);}
+  .obj.core{border-left-color:var(--coral);background:linear-gradient(180deg,rgba(235,71,81,.05),rgba(235,71,81,0) 60%);}
+  .obj.done{opacity:.6;}
+  .obj.done h3{text-decoration:line-through;text-decoration-color:var(--lavender);text-decoration-thickness:2px;}
+  .obj-head{display:flex;align-items:flex-start;gap:1rem;margin-bottom:.7rem;}
+  .obj-num{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--lavender);line-height:1;flex-shrink:0;min-width:2.1rem;}
+  .obj.core .obj-num{color:var(--coral);}
+  .obj-titlewrap{flex:1;}
+  .obj h3{font-size:1.12rem;font-weight:700;color:var(--ink);line-height:1.25;}
+  .badges{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.5rem;}
+  .badge{font-family:var(--display);font-weight:600;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:5px;}
+  .badge.core{background:rgba(235,71,81,.12);color:var(--coral);}
+  .badge.dg{background:var(--navy);color:#fff;}
+  .check{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:#fff;border-radius:30px;padding:.35rem .8rem .35rem .45rem;cursor:pointer;font-family:var(--display);font-weight:600;font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);transition:all .2s;flex-shrink:0;}
+  .check:hover{border-color:var(--lavender);color:var(--body);}
+  .check:focus-visible{outline:2px solid var(--coral);outline-offset:2px;}
+  .check .dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--lavender);display:inline-block;position:relative;transition:all .2s;flex-shrink:0;}
+  .check[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .check[aria-pressed="true"] .dot{background:#fff;border-color:#fff;}
+  .check[aria-pressed="true"] .dot::after{content:"\2713";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--navy);font-size:12px;font-weight:800;}
+  .obj-desc{font-size:.97rem;margin:0 0 1.1rem;color:var(--body);}
+  .obj-desc code{background:var(--paper-soft);padding:.05rem .35rem;border-radius:4px;font-size:.88em;}
+  .obj-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem 1.4rem;border-top:1px dashed var(--line);padding-top:1rem;}
+  .obj-meta .m .k,.obj-entreg .k,.obj-crit .k{font-family:var(--display);font-weight:600;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.2rem;}
+  .obj-meta .m .k{color:var(--muted);}
+  .obj-meta .m .v{font-size:.88rem;color:var(--ink);font-weight:500;}
+  .obj-entreg{grid-column:1/-1;}
+  .obj-entreg .k{color:var(--navy);}
+  .obj-entreg .v{font-size:.96rem;color:var(--ink);font-weight:600;}
+  .obj-crit{grid-column:1/-1;background:var(--paper-soft);border-radius:10px;padding:.85rem 1rem;}
+  .obj-crit .k{color:var(--coral);}
+  .obj-crit .v{font-size:.9rem;color:var(--body);}
+  @media(max-width:620px){.obj-meta{grid-template-columns:1fr 1fr;}.obj-head{flex-wrap:wrap;}}
+  @media(max-width:430px){.obj-meta{grid-template-columns:1fr;}}
+  .rep-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.6rem;}
+  .rep-steps .step{background:var(--paper-soft);border-radius:12px;padding:1.2rem 1.3rem;border-top:3px solid var(--navy);}
+  .rep-steps .step:nth-child(2){border-top-color:var(--coral);}
+  .rep-steps .n{font-family:var(--display);font-weight:800;font-size:1.1rem;color:var(--lavender);margin-bottom:.4rem;}
+  .rep-steps h4{font-size:.98rem;color:var(--ink);margin-bottom:.35rem;}
+  .rep-steps p{margin:0;font-size:.9rem;}
+  @media(max-width:560px){.rep-steps{grid-template-columns:1fr;}}
+  .rep-note{margin-top:1.4rem;font-size:.92rem;color:var(--muted);max-width:64ch;}
+  .rep-note b{color:var(--body);}
+  .rep-keep{margin-top:1.2rem;border-left:4px solid var(--coral);background:var(--paper-soft);border-radius:0 10px 10px 0;padding:.95rem 1.15rem;font-size:.94rem;max-width:64ch;color:var(--body);}
+  .rep-keep b{color:var(--ink);}
+  footer{background:var(--navy);color:#fff;text-align:center;padding:clamp(3rem,7vw,4.4rem) 1rem 3rem;}
+  footer .fmark{margin-bottom:1.3rem;}
+  footer .fmark img{width:128px;height:auto;}
+  footer .tag{font-family:var(--display);font-weight:600;font-size:clamp(1.05rem,2.6vw,1.4rem);color:#fff;max-width:24ch;margin:0 auto 1.4rem;line-height:1.35;}
+  footer .tag em{color:var(--coral);font-style:normal;}
+  footer .v{font-family:var(--display);font-weight:500;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lavender);}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.obj,.pfill{transition:none;}}
+</style>
+</head>
+<body>
+
+<div class="gradient-bar"></div>
+
+<header class="topnav">
+  <div class="code">PGMDGASTRO<span>0002</span></div>
+  <nav>
+    <a href="#contexto">Contexto</a>
+    <a href="#proposito">Propósito</a>
+    <a href="#objetivos">Objetivos</a>
+    <a href="#reporte">Reporte</a>
+  </nav>
+</header>
+
+<section class="portada">
+  <div class="brandmark"><img src="data:image/png;base64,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" alt="AMG Hospitality Group" /></div>
+  <div class="wrap">
+    <p class="eyebrow">AMG Hospitality Group · Programa</p>
+    <h1>Arranque de la <em>Dirección Gastronómica</em></h1>
+    <p class="sub">Programa eje de bases. Máximo dos semanas —puede cerrarse antes— para instalar al Director, leer el portafolio y dejar el área operando con vapor propio.</p>
+    <div class="principio">
+      <span class="lbl">Principio rector</span>
+      <p>"Sentar las bases para que el área camine sola."</p>
+    </div>
+    <div class="datos">
+      <div class="item"><div class="k">Código</div><div class="v">PGMDGASTRO0002</div></div>
+      <div class="item"><div class="k">PM</div><div class="v">Shi</div></div>
+      <div class="item"><div class="k">Plazo</div><div class="v">15 → 29 jun 2026</div></div>
+      <div class="item"><div class="k">Duración</div><div class="v">Máx. 2 semanas</div></div>
+      <div class="item"><div class="k">Objetivos</div><div class="v">11</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <p class="kicker">Sección 01 · Header</p>
+    <h2 class="sec">Ficha de identidad</h2>
+    <div class="rule"></div>
+    <div class="ficha">
+      <div class="row"><div class="k">Código</div><div class="v"><b>PGMDGASTRO0002</b></div></div>
+      <div class="row"><div class="k">Marca / área</div><div class="v"><b>DIRECCIÓN GASTRONÓMICA</b></div></div>
+      <div class="row"><div class="k">Nombre del programa</div><div class="v">Arranque de la Dirección Gastronómica</div></div>
+      <div class="row"><div class="k">Project Manager</div><div class="v"><b>Shi</b> — corre el programa: baja cada objetivo a su responsable, mantiene el ritmo y filtra el reporte semanal hacia la DG.</div></div>
+      <div class="row"><div class="k">Plazo de ejecución</div><div class="v">15 jun &rarr; 29 jun 2026 <span style="color:var(--muted)">(máx. 2 semanas · puede cerrarse antes)</span></div></div>
+      <div class="row"><div class="k">Reemplaza a</div><div class="v">PGMDGASTRO0001 <span class="tag-replace">Sustituye</span> <span style="color:var(--muted)">— se cierra y se reusa lo que sirve.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="contexto">
+  <div class="wrap">
+    <p class="kicker">Sección 02 · Contexto</p>
+    <h2 class="sec">Por qué existe este programa</h2>
+    <div class="rule"></div>
+    <div class="prosa">
+      <p><span class="anchor">Por qué existe.</span> La Dirección Gastronómica necesita dejar de depender de la atención directa de la Dirección General y arrancar como un área con mando propio, ahora que por primera vez tiene un responsable único en la silla.</p>
+      <p><span class="anchor">Qué cambió (disparador).</span> Se contrató a Patricio como Director Gastronómico —chef formador, con trayectoria dirigiendo una escuela de gastronomía— lo que resuelve el gate que bloqueaba a PGMDGASTRO0001, cuyo primer objetivo era justamente contratar y dar onboarding al Director.</p>
+      <p><span class="anchor">Antecedentes.</span> PGMDGASTRO0001 se diseñó antes de tener Director, con toda su lógica de dependencias colgando de esa contratación; este programa lo sustituye, reusa lo que sirve y suelta lo que ya no hace falta. Las dos piezas de marco ya existen: la descripción de puesto del Director (v1.0, jun 2026) y la carta operativa del área. Patricio tampoco parte de cero: ya colabora con AMG a través del proyecto de empanadas, así que el onboarding se concentra en formalizar mandato y producir bases, no en orientación.</p>
+      <div class="callout">
+        <div class="ic">!</div>
+        <p><b>Este programa no abarca todos los frentes en los que ya trabaja la Dirección Gastronómica.</b> Es el programa eje de arranque: instala al Director y deja las bases listas para el siguiente programa robusto (PGMDGASTRO0003). La intención explícita es que, al cerrar, el área funcione con vapor propio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block proposito" id="proposito">
+  <div class="wrap">
+    <p class="kicker">Sección 03 · Propósito</p>
+    <h2 class="sec">Qué se logra al cierre</h2>
+    <div class="rule"></div>
+    <p class="meta-general">Al cierre, la Dirección Gastronómica corre con <b>vapor propio</b> bajo el Director: instalado y con mandato ratificado, con su equipo y recursos en mano, carril de pruebas y forma de trabajo (Toro + chefs externos) acordados, un <b>diagnóstico-con-plan del CDP (Centro de Producción) y de cada marca</b> entregado y el <b>reporte semanal del área corriendo</b> — dejando las bases listas para el siguiente programa robusto.</p>
+    <div class="prueba">
+      <div class="si">Sí&nbsp;/&nbsp;No</div>
+      <div class="txt">
+        <div class="l">Prueba de éxito</div>
+        <p>¿Quedó entregado el Tablero de Marcas v1 (CDP + cada marca), está corriendo el reporte semanal del área, los acuerdos (equipo, carril de pruebas, Toro y chefs) quedaron en su lugar, y en la junta de cierre se definió qué marcas pasan al siguiente programa?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="objetivos">
+  <div class="wrap">
+    <p class="kicker">Sección 04 · Objetivos</p>
+    <h2 class="sec">Once resultados, un solo dueño cada uno</h2>
+    <div class="rule"></div>
+    <p class="lead">Cada objetivo es chico, accionable y con responsable único. La mayoría recae en el Director Gastronómico; Shi corre la ejecución del programa. El orden lo dan las fechas de cierre y las dependencias, no un calendario rígido: si algo se logra antes, mejor.</p>
+
+    <div class="prio">
+      <div class="prio-h">Marco de prioridad C1–C4 <span>· criterio: urgencia de intervención gastronómica (de la descripción de puesto)</span></div>
+      <div class="prio-grid">
+        <div class="p c1"><b>C1</b> Urgente · necesita intervención ya</div>
+        <div class="p c2"><b>C2</b> Siguiente en fila tras las C1</div>
+        <div class="p c3"><b>C3</b> Estable · se mantiene y audita</div>
+        <div class="p c4"><b>C4</b> Futuro · concepto en gestación</div>
+      </div>
+    </div>
+
+    <div class="progress">
+      <div class="progress-top">
+        <span class="ptitle">Avance del programa</span>
+        <span class="pcount"><b id="pdone">0</b> / 11 objetivos · <span id="ppct">0%</span></span>
+      </div>
+      <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+    </div>
+
+    <div class="objgrid">
+
+      <article class="obj" data-obj="1">
+        <div class="obj-head">
+          <div class="obj-num">01</div>
+          <div class="obj-titlewrap"><h3>Accesos y herramientas listas para operar</h3></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">Asegurar que la cuenta <code>direccion.gastronomica@amghg.com</code> tenga todo lo necesario para producir y operar: Asana, correo, acceso a oficina y al CDP según se requiera, carpeta compartida del área y demás sistemas. Incluye dejar claro al Director el mapa del corporativo —quién hace qué en cada área— y tener a la mano la descripción de puesto y la carta operativa como marco.</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">Shi (PM)</div></div>
+          <div class="m"><div class="k">Depende de</div><div class="v">—</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">16 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Director con accesos, herramientas y mapa del corporativo listos.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Accesos y herramientas verificados y el mapa del corporativo claro: el Director puede producir y operar sin pendientes.</div></div>
+        </div>
+      </article>
+
+      <article class="obj" data-obj="2">
+        <div class="obj-head">
+          <div class="obj-num">02</div>
+          <div class="obj-titlewrap"><h3>Presentación y ratificación del mandato</h3></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">Presentar oficialmente al Director Gastronómico ante el corporativo, con respaldo público de socios y Toro a su autoridad sobre el área. Se difunde su descripción de puesto para que todos sepan qué hace y cómo solicitarle cosas, y se abre el espacio para que cada área plantee lo que necesite de él.</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">Shi</div></div>
+          <div class="m"><div class="k">Colaboran</div><div class="v">DG y socios</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">16 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Mandato del Director comunicado y respaldado ante el grupo.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Sesión/comunicado realizado; el corporativo conoce al Director y su rol; socios y Toro respaldan su mandato de forma explícita.</div></div>
+        </div>
+      </article>
+
+      <article class="obj" data-obj="3">
+        <div class="obj-head">
+          <div class="obj-num">03</div>
+          <div class="obj-titlewrap"><h3>Carril de pruebas acordado</h3><div class="badges"><span class="badge dg">Decisión DG</span></div></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">Acordar el carril rápido para que el área pruebe sin burocracia y con dinamismo: un presupuesto mensual de pruebas con aprobación inmediata bajo un tope, y visto bueno solo por encima de ese tope. El Director propone; DG y el Director de Finanzas autorizan monto y mecánica (fondo de gastos, no orden de compra por cada insumo). El objetivo es simple: darle velocidad a las pruebas.</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">Director Gastronómico</div></div>
+          <div class="m"><div class="k">Aprueban</div><div class="v">DG y Dir. de Finanzas</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">18 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Fondo de pruebas con reglas simples, activo.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Tope y mecánica del fondo autorizados y comunicados al área (se puede comprar insumo de prueba el mismo día bajo el tope), y acordado cómo se documentan y respaldan (comprueban) los gastos.</div></div>
+        </div>
+      </article>
+
+      <article class="obj" data-obj="4">
+        <div class="obj-head">
+          <div class="obj-num">04</div>
+          <div class="obj-titlewrap"><h3>Arranque con el equipo, recursos y necesidad de contratación</h3></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">El Director tiene sus juntas de arranque con el equipo que hereda (Frida, Empaque y Emplatado) y con los aliados (chefs asesores, Amy), con Shi y Toro presentes para definir el seguimiento. No son juntas con todo el corporativo: el Director coordina a su gente y sus recursos. En estas juntas se aclara el rol del área y el alcance de sus funciones. Sale un mapa simple de los recursos con los que cuenta (equipo, chefs, presupuesto de pruebas, herramientas) y se identifica cualquier otro recurso que el área necesite. Donde haya un hueco prioritario —empezando por el Coordinador de Estandarización— el Director define la necesidad y prioridad de contratación con una solicitud formal justificada. Tras la junta, el equipo puede señalar detalles del alcance que no estén descritos (por ejemplo, la calidad de las fotos de producto).</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">Director Gastronómico</div></div>
+          <div class="m"><div class="k">Colaboran</div><div class="v">Shi y Toro (presentes)</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">19 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Equipo alineado (rol y alcance claros), mapa de recursos y solicitud de contratación prioritaria.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Juntas de arranque hechas con Shi y Toro (seguimiento definido); rol y alcance del área claros; mapa de recursos y necesidades documentado; necesidad de contratación prioritaria (Coordinador) definida y justificada por escrito.</div></div>
+        </div>
+      </article>
+
+      <article class="obj" data-obj="5">
+        <div class="obj-head">
+          <div class="obj-num">05</div>
+          <div class="obj-titlewrap"><h3>Coordinación con la DG y canal de solicitudes del área</h3></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">Acordar dos cosas que hacen fluir el trabajo, sin necesidad de una junta aparte (se pueden cerrar dentro de las juntas de arranque): (1) la forma de coordinación del Director con la DG —cada cuándo se sientan y qué decide el Director solo vs. qué consulta— y (2) el canal de solicitudes del área: la única puerta por la que las demás áreas le piden cosas a Gastronomía (qué se pide, para cuándo y con qué prioridad), para que nada entre "por el pasillo".</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">Director Gastronómico</div></div>
+          <div class="m"><div class="k">Colabora</div><div class="v">DG</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">18 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Coordinación con la DG definida y canal de solicitudes establecido.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Acordadas la cadencia y los límites de decisión con la DG; canal único de solicitudes definido y comunicado a las áreas.</div></div>
+        </div>
+      </article>
+
+      <article class="obj core" data-obj="6">
+        <div class="obj-head">
+          <div class="obj-num">06</div>
+          <div class="obj-titlewrap"><h3>Diagnóstico con plan: el CDP y cada marca → Tablero de Marcas v1</h3><div class="badges"><span class="badge core">Núcleo</span></div></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">Arranca con la junta de estrategia (lunes 15 jun) y produce el Tablero de Marcas v1: para el CDP y para cada marca + concepto (empanadas incluido), un checklist simple con su estado en Crear / Documentar / Cumplir, su prioridad C1–C4, su foco rojo y un plan simple. El <b>CDP se revisa primero y con los mismos criterios</b>: es la base que alimenta a todas las marcas. Aquí buscamos lo general —no el plan detallado, que se hará en el siguiente programa— y dejar claro qué es lo <b>MÁS URGENTE</b> de atender. Se conecta con el banco de ideas (Obj 10). No se construyen programas de marca.</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">Director Gastronómico</div></div>
+          <div class="m"><div class="k">Colaboran</div><div class="v">DG y Toro · junta de arranque</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">19 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Tablero de Marcas v1 (CDP + cada marca), acordado.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Tablero v1 acordado: el CDP y todas las marcas + concepto con su checklist (estado, prioridad, foco rojo, plan simple) e identificado lo más urgente de atender. El plan detallado queda para el siguiente programa.</div></div>
+        </div>
+      </article>
+
+      <article class="obj" data-obj="7">
+        <div class="obj-head">
+          <div class="obj-num">07</div>
+          <div class="obj-titlewrap"><h3>Forma de trabajo con Toro y chefs externos (Germán, Luis)</h3></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">Acordar cómo trabajan juntos el Director, Toro y los chefs asesores: cadencia, roles y cómo se entregan los pendientes entre ellos (para dejar de perseguirlos manualmente). Incluye definir los entregables concretos de los chefs (Germán, Luis), el alcance de su asesoría y su disponibilidad real —considerando que aportan de varias formas, no solo en un platillo, también con su experiencia operando restaurantes—. Se ancla a la matriz de autoridad de la descripción de puesto para dejar claro quién decide qué entre visión creativa (socios + chef responsable) y estándar/factibilidad (Director).</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">Director Gastronómico</div></div>
+          <div class="m"><div class="k">Colaboran</div><div class="v">Toro y los Chefs</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">23 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Acuerdo de trabajo, entregables, alcance y disponibilidad de los chefs definidos.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Acuerdo de cadencia, roles, entrega de pendientes, entregables de los chefs, alcance de su asesoría y disponibilidad documentado; sin zonas grises de "quién decide qué".</div></div>
+        </div>
+      </article>
+
+      <article class="obj" data-obj="8">
+        <div class="obj-head">
+          <div class="obj-num">08</div>
+          <div class="obj-titlewrap"><h3>Reporte semanal del área y línea de comunicación</h3></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">Acordar el formato simple de reporte semanal de la Dirección Gastronómica —el que el Director opera para dar salud del área sin que la DG tenga que preguntar— y una línea de comunicación clara para que la información fluya. Arranca semanal para subir el ritmo de cumplimiento. Es distinto del reporte del programa que Shi entrega a la DG.</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">Director Gastronómico · vía Shi</div></div>
+          <div class="m"><div class="k">Depende de</div><div class="v">— (reportes 22 y 29 jun)</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">29 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Reporte semanal corriendo y comunicación fluyendo.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Formato y línea de comunicación acordados; reportes enviados el 22 y el 29 de junio. Corriendo, no solo diseñado.</div></div>
+        </div>
+      </article>
+
+      <article class="obj" data-obj="9">
+        <div class="obj-head">
+          <div class="obj-num">09</div>
+          <div class="obj-titlewrap"><h3>Listado de formatos, reportes y herramientas del área</h3></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">Dejar listada y priorizada la batería de formatos/plantillas que el área necesita desarrollar más adelante —ficha técnica estándar, plantilla de plan por marca, checklists operativos, carpeta compartida del área, etc.— sin construirlos aquí, e incluir las herramientas que usa o necesita el área (Asana, etc.). Es la lista de lo que falta por desarrollar, no las herramientas en sí.</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">Director Gastronómico</div></div>
+          <div class="m"><div class="k">Depende de</div><div class="v">Obj. 06</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">26 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Lista priorizada de formatos y herramientas del área.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Lista priorizada de formatos/reportes a desarrollar y herramientas que usa el área (Asana, etc.), con una línea de para qué sirve cada uno; insumo directo del siguiente programa.</div></div>
+        </div>
+      </article>
+
+      <article class="obj" data-obj="10">
+        <div class="obj-head">
+          <div class="obj-num">10</div>
+          <div class="obj-titlewrap"><h3>Banco de ideas: estructura para probar con orden</h3></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">Darle forma y estructura a las ideas, antojos y referencias para hacer pruebas de manera ordenada —no poblar el banco completo—. Estructura: un folder por marca + un folder "general" para ideas que no aplican a una marca existente. Cada marca va desarrollando su propio banco, enfocado en la comida y la experiencia. Funciona como lluvia de ideas: de ahí se bajan luego las pruebas (carril, Obj 03) y se alimentan los planes de marca (Obj 06). Se define cómo se captura una idea (qué es, de dónde viene: link o foto de redes, propuesta interna) y dónde vive; se siembra con lo que ya anda rebotando.</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">Director Gastronómico</div></div>
+          <div class="m"><div class="k">Enlaza con</div><div class="v">Obj. 03 y 06</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">26 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Estructura del banco (por marca + general), sembrada.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Estructura definida (folder por marca + general; qué/de dónde/dónde vive), sembrada con las ideas existentes; lista para que cada marca la desarrolle.</div></div>
+        </div>
+      </article>
+
+      <article class="obj" data-obj="11">
+        <div class="obj-head">
+          <div class="obj-num">11</div>
+          <div class="obj-titlewrap"><h3>Junta de cierre del programa y paso al siguiente</h3></div>
+          <button class="check" aria-pressed="false" aria-label="Marcar como terminado"><span class="dot"></span>Terminado</button>
+        </div>
+        <p class="obj-desc">Al terminar, una junta corta entre la DG y el Director (con Toro) para revisar juntos el Tablero v1, confirmar que las bases quedaron puestas y decidir qué marcas C1 se vuelven los próximos programas. Es el puente formal hacia el programa robusto (PGMDGASTRO0003): de aquí salen sus prioridades e insumos.</p>
+        <div class="obj-meta">
+          <div class="m"><div class="k">Responsable</div><div class="v">DG</div></div>
+          <div class="m"><div class="k">Colaboran</div><div class="v">Director Gastronómico y Toro</div></div>
+          <div class="m"><div class="k">Cierre</div><div class="v">29 jun 2026</div></div>
+          <div class="obj-entreg"><div class="k">Entregable</div><div class="v">Programa cerrado y decisión de qué pasa al siguiente programa.</div></div>
+          <div class="obj-crit"><div class="k">Criterio de cierre</div><div class="v">Tablero v1 revisado con la DG; confirmadas las bases; definidas las marcas C1 y prioridades que entran a PGMDGASTRO0003.</div></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="block" id="reporte">
+  <div class="wrap">
+    <p class="kicker">Sección 05 · Reporte del programa</p>
+    <h2 class="sec">Cómo se reporta el avance</h2>
+    <div class="rule"></div>
+    <p class="lead">Cada lunes, Shi entrega a la DG un reporte simple con dos elementos. El avance vive en Asana; este documento define el foco.</p>
+    <div class="rep-steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h4>Status de cada objetivo</h4>
+        <p>Los 11 objetivos del programa, cada uno con su estado (no iniciado / en curso / cerrado / bloqueado) y comentario breve.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h4>Ayuda necesaria y bloqueos</h4>
+        <p>Qué está deteniendo el avance y qué decisiones se necesitan, con fecha límite cuando aplique.</p>
+      </div>
+    </div>
+    <p class="rep-note"><b>Nota:</b> este es el reporte <em>del programa</em> (avance hacia el cierre). El reporte semanal <em>del área</em> —el que opera el Director— se establece en el Objetivo 08.</p>
+    <div class="rep-keep"><b>Al cerrar el programa:</b> el reporte semanal del área que opera el Director (Obj 08) <b>se mantiene como una acción regular</b> de la Dirección Gastronómica — no termina cuando termina el programa.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="fmark"><img src="data:image/png;base64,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" alt="AMG Hospitality Group" /></div>
+  <p class="tag">El sistema ejecuta cuando el <em>foco</em> está claro.</p>
+  <p class="v">PGMDGASTRO0002 · Versión 1.0 · Junio 2026 · Documento interno</p>
+</footer>
+
+<script>
+(function(){
+  var KEY='pgmdgastro0002_done';
+  var store={};
+  try{ store=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ store={}; }
+  var btns=[].slice.call(document.querySelectorAll('.check'));
+  var total=btns.length;
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+  function render(){
+    var done=0;
+    btns.forEach(function(b){
+      var card=b.closest('.obj');
+      var id=card.getAttribute('data-obj');
+      var on=!!store[id];
+      b.setAttribute('aria-pressed', on?'true':'false');
+      card.classList.toggle('done', on);
+      if(on) done++;
+    });
+    var pct=total?Math.round(done/total*100):0;
+    var pd=document.getElementById('pdone'); if(pd) pd.textContent=done;
+    var pp=document.getElementById('ppct'); if(pp) pp.textContent=pct+'%';
+    var pf=document.getElementById('pfill'); if(pf) pf.style.width=pct+'%';
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var id=b.closest('.obj').getAttribute('data-obj');
+      store[id]=!store[id];
+      save(); render();
+    });
+  });
+  render();
+})();
+</script>
+
+</body>
+</html>
